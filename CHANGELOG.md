@@ -27,6 +27,24 @@ rather than a moving branch. Versions are canon releases, not software:
 - The goal-setting charter gains research question 14, and its question 9 says "aims".
 - The lineage credits two parallels: commander's intent and Bungay's *The Art of Action*.
 
+### Added — Desk rulings carry the operator's words
+
+- A closed Check-in Desk ask may record `operator_words` (the operator's reply, verbatim),
+  `given_in` (`{channel, ref}`: where the words were given, precise enough to find again), and
+  `recorded_by`. The ledger shows the words and their source after the ruling, and a `relayed`
+  source reads "relayed, not first-hand".
+- An opt-in check from a start date (`--require-operator-words-since YYYY-MM-DD`, or
+  `"desk_requires_operator_words_since"` in `records.json`) refuses an answered ask without the
+  words and their source, and refuses one that rests on another agent's or session's report.
+  Withdrawn asks are exempt. Earlier closures are not back-filled and show "words not recorded".
+- The desk template states what a closure proves and what it does not: it is evidence of the
+  operator's answer to this question, not proof of identity. It also names the enforcement level.
+- A desk without the new fields, rendered without the switch, is byte-for-byte unchanged. See the
+  [proposal](proposals/2026-12-07-desk-rulings-carry-the-operators-words.md).
+
+Approved by Mike as Velocity Maintainer on 2026-12-09 (desk CK-90 A) and merged via PR #29 by the
+CPO session under Delegated Mechanics.
+
 ### Clarified — The stated intent
 
 - "Stated intent" is adopted as a defined term, and the operator sentence keeps its old name beside

@@ -132,6 +132,28 @@ for historical rulings. The file helper refuses to drop an existing level or cha
 closing; to correct an open ask's classification, record the reason and retain the earlier
 revision before answering it.
 
+**Operator's words (optional).** A closed ask may carry three more fields. `operator_words` is the
+operator's reply, verbatim and not summarized; it may be trimmed only at the end, with the trim
+marked `[...]`. `given_in` says where the words were given: a `channel` (`chat`, `email`,
+`meeting`, `ticket`, `comment`, `document`, or `relayed`) and a `ref` precise enough to find the
+words again (a message id, a link, or a file and line). `recorded_by` names the role or session
+that wrote the closure. `operator_words` and `given_in` go together. `ruling` stays the
+recorder's statement of what was decided and must not go beyond the operator's words.
+
+A project that wants every answer backed by the operator's words declares a start date. Its checks
+then run the renderer with `--require-operator-words-since YYYY-MM-DD`; a project that uses the
+[file helper](project-records.md) also sets `"desk_requires_operator_words_since": "YYYY-MM-DD"`
+in its `records.json`. From that date on, an answered ask must carry both fields, and a closure
+whose source is `relayed` (another agent's or session's report, not seen first-hand by the
+recorder) is refused. Earlier closures are not back-filled; under the switch they show "words not
+recorded". Withdrawn asks are exempt, because withdrawing can be the asker's own act.
+
+A closure is evidence that the operator was asked this question and answered it in these words. It
+is not proof of identity: a project says what it relies on for identity (an authenticated channel, a
+signed commit, or nothing). An operator's reply to a different question does not close this one.
+Where the desk is checked by the renderer or the records helper, this is `DETECT` on the enforcement
+ladder; where the file is edited by hand and never checked, it is `HOPE`.
+
 Separate desks require ownership/access boundaries that prevent a shared source; a change of
 level, hat, or cadence alone does not create another board. Use the existing `owned_by` pointer
 contract where separate desks are necessary. This introduces no new sections, level filter,
@@ -145,6 +167,7 @@ python3 render-checkin-desk.py desk.json --check              # validate; exit c
 python3 render-checkin-desk.py desk.json --out desk.html      # standalone page for any static host (best-effort, exit 1, if the file breaks the contract)
 python3 render-checkin-desk.py desk.json --fragment           # title, style, and main only, for artifact hosting
 python3 render-checkin-desk.py desk.json --check --require-decision-levels  # management profile
+python3 render-checkin-desk.py desk.json --check --require-operator-words-since 2026-12-09  # operator's words
 ```
 
 What the renderer prints, so every desk reads the same:
@@ -156,6 +179,7 @@ What the renderer prints, so every desk reads the same:
 | Do entry | `What it is` · `Needed by` |
 | Team entry | `(date, owner)` · `Why:` · `Status:` |
 | Answered entry | `(date)` · `Ruling:` (withdrawn entries read `Ruling: withdrawn — reason`) |
+| Closed ask with operator_words | the operator's words and their source after the ruling; "relayed, not first-hand" when relayed |
 | Any entry with `decision_level` | `Decision level` · `Work`, `Initiative`, or `Portfolio`; retained with the ruling |
 | How to reply | examples computed from the open asks, e.g. `CK-2 fine`, `CK-2 no, use <alternative>`, `CK-4 done`, `CK-3 revisit` |
 

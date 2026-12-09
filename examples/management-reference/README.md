@@ -156,7 +156,9 @@ board proposal.
 
 Each adopting effort declares the responsible reviewer, cadence or event trigger, information
 needed, decisions available within authority, escalation destination, and where the ruling
-and resulting actions are recorded. A lightweight starting cadence is:
+and resulting actions are recorded. Where a ruling is recorded on a Check-in Desk, it can carry
+the decider's own words and where they were given; see the
+[desk template](../../templates/executive-checkin-desk.md). A lightweight starting cadence is:
 
 | Level | Reference review trigger | Result of the review |
 | --- | --- | --- |
