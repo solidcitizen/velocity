@@ -9,6 +9,28 @@ rather than a moving branch. Versions are canon releases, not software:
   invalidate prior conformance.
 - **PATCH** — clarifications, typos, link fixes, non-normative edits.
 
+## [1.12.0] — planned
+
+### Added — Direction: the operating-model layer of entity development
+
+- The manifesto records the middle of the entity lifecycle: an operating design that states how
+  an organization intends to run, its operations measured against that design, and a governed way
+  to change the design. A difference between the two is a finding with evidence and an owner, and
+  it may change either side. Which side a thing is on depends on the system in focus. Four levels
+  are kept apart (the method, the organization's design, status against the design, objectives
+  for the period) and mapped onto what Velocity already has, plus one candidate record. The
+  operating design is the missing input for deriving objectives and key results, which stay
+  proposals until a named owner adopts them. Templates come next as experimental and opt-in,
+  starting with a portfolio view; rules come only after evidence. The lineage credits two
+  parallels. See the [proposal](proposals/2026-12-08-operating-model-layer.md).
+
+**MINOR**: additive direction. No lifecycle rule, role, approval boundary, proof obligation,
+template, or schema changes, and nothing that conformed before stops conforming.
+
+Approved by Mike as Velocity Maintainer on 2026-12-08 (desk CK-84 A) and merged via PR #27 by the
+CPO session under Delegated Mechanics. The control-loop analogy stays in the description, not the
+defined terms, at his note.
+
 ## [1.11.0] — 2026-10-12
 
 ### Added — A discovery charter for strategic goal-setting
