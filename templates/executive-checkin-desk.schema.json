@@ -60,6 +60,15 @@
         "owned_by": { "type": "object", "required": ["project", "id"], "properties": { "project": { "type": "string", "description": "The owning desk's project string, exactly as that desk's own data file writes it, so the pointer matches the owner's page header." }, "id": { "type": "integer" } }, "description": "The desk that owns this ask: another desk of the same operator, or a peer entity's desk. Answering there closes this entry; it is excluded from totals. Only this desk's own lead writes this file; an ask from elsewhere is filed by that lead, never written in by the other party." }
       }
     },
+    "givenIn": {
+      "type": "object",
+      "required": ["channel", "ref"],
+      "description": "Where the operator's words were given.",
+      "properties": {
+        "channel": { "enum": ["chat", "email", "meeting", "ticket", "comment", "document", "relayed"], "description": "\"relayed\" means reported by another agent or session, not seen first-hand by the recorder." },
+        "ref": { "type": "string", "description": "A reference precise enough to find the words again: message id, link, or file and line." }
+      }
+    },
     "closedAsk": {
       "type": "object",
       "required": ["id", "kind", "state", "title", "answered_on", "ruling"],
@@ -71,6 +80,9 @@
         "title": { "type": "string" },
         "answered_on": { "type": "string", "description": "ISO date." },
         "ruling": { "type": "string", "description": "What was decided; for withdrawn, why it no longer needs an answer." },
+        "operator_words": { "type": "string", "description": "The operator's reply, verbatim, not summarized. May be trimmed only at the end, with the trim marked [...]." },
+        "given_in": { "$ref": "#/$defs/givenIn" },
+        "recorded_by": { "type": "string", "description": "The role or session that wrote the closure." },
         "owned_by": { "type": "object", "required": ["project", "id"], "properties": { "project": { "type": "string" }, "id": { "type": "integer" } }, "description": "Present when this was a pointer: the desk that owned the ask. Rendered as \"owned by <project> CK-n\" after the ruling." }
       }
     },

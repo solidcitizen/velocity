@@ -8,6 +8,7 @@ Velocity template support. Dependency-free: Python 3.9+ standard library only.
     python3 render-checkin-desk.py desk.json --fragment      # title+style+main only (artifact hosting)
     python3 render-checkin-desk.py desk.json --check         # validate only, no output
     python3 render-checkin-desk.py desk.json --check --require-decision-levels  # management profile
+    python3 render-checkin-desk.py desk.json --check --require-operator-words-since 2026-12-09  # operator's words
 
 The data file is the single source of truth; the page is derived from it. Totals, ordering,
 reply examples, and the header stamp are computed here, never typed by hand. Validation
@@ -27,6 +28,7 @@ KINDS = ("decide", "do", "team")
 STATES = ("open", "answered", "withdrawn")
 TEAM_STATUS = ("done", "in motion", "blocked", "reversed")
 DECISION_LEVELS = ("work", "initiative", "portfolio")
+CHANNELS = ("chat", "email", "meeting", "ticket", "comment", "document", "relayed")
 TOKENS = {
     "bg": "#f7f7f8", "surface": "#ffffff", "border": "#e2e2e6", "text": "#1b1c1f",
     "text-muted": "#5b5d66", "accent": "#2f5fd6",
@@ -50,6 +52,12 @@ REPAIR_CSS = """  .repair { background: var(--decide-bg); border: 1px solid var(
   .repair h2 { font-size: 1rem; margin: 0 0 6px; color: var(--decide); }
   .repair ul { margin: 0; padding-left: 18px; font-size: 0.9rem; }
   .missing { color: var(--decide); }
+"""
+
+WORDS_CSS = """  .ledger .words { font-style: italic; }
+  .ledger .words strong { font-style: normal; }
+  .ledger .src { color: var(--text-muted); font-size: 0.85rem; font-style: normal; }
+  .ledger .nowords { color: var(--text-muted); font-size: 0.85rem; }
 """
 
 CSS = """
@@ -118,10 +126,11 @@ def parse_dt(value):
         return None
 
 
-def validate(d, require_decision_levels=False):
+def validate(d, require_decision_levels=False, require_operator_words_since=None):
     if not isinstance(d, dict):
         return ["top level: expected an object"]
     errs = []
+    words_since = parse_dt(require_operator_words_since) if require_operator_words_since is not None else None
     for key in ("project", "operator", "tz_label", "maintainer", "updated"):
         if not isinstance(d.get(key), str) or not d[key].strip():
             errs.append(f"top level: '{key}' is required (non-empty string)")
@@ -190,6 +199,25 @@ def validate(d, require_decision_levels=False):
                 errs.append(f"{tag}: {state} ask needs ISO 'answered_on'")
             if not isinstance(e.get("ruling"), str) or not e["ruling"].strip():
                 errs.append(f"{tag}: {state} ask needs 'ruling'" + (" (the reason it was withdrawn)" if state == "withdrawn" else ""))
+            has_words, has_given = "operator_words" in e, "given_in" in e
+            if has_words and (not isinstance(e["operator_words"], str) or not e["operator_words"].strip()):
+                errs.append(f"{tag}: 'operator_words' must be a non-empty string")
+            if has_given:
+                gi = e["given_in"]
+                if not (isinstance(gi, dict) and gi.get("channel") in CHANNELS
+                        and isinstance(gi.get("ref"), str) and gi["ref"].strip()):
+                    errs.append(f"{tag}: 'given_in' must be {{channel, ref}} with channel one of {CHANNELS} and a non-empty ref")
+            if "recorded_by" in e and (not isinstance(e["recorded_by"], str) or not e["recorded_by"].strip()):
+                errs.append(f"{tag}: 'recorded_by' must be a non-empty string")
+            if has_words != has_given:
+                errs.append(f"{tag}: operator_words and given_in go together")
+            if words_since is not None and state == "answered":
+                answered = parse_dt(e.get("answered_on"))
+                if answered is not None and answered >= words_since:
+                    if not (has_words and has_given):
+                        errs.append(f"{tag}: answered on or after {require_operator_words_since} needs 'operator_words' and 'given_in'")
+                    elif isinstance(e["given_in"], dict) and e["given_in"].get("channel") == "relayed":
+                        errs.append(f"{tag}: a relayed report is not the operator's answer; confirm it first-hand before closing")
     if ids:
         dupes = sorted({i for i in ids if ids.count(i) > 1})
         if dupes:
@@ -276,7 +304,7 @@ def render_team(e):
             f'— {inline(e["title"])} — <strong>Why:</strong> {field(e, "why")} — <strong>Status:</strong> {status}</li>')
 
 
-def render_answered(e):
+def render_answered(e, words_since=None):
     text = e.get("ruling") if isinstance(e.get("ruling"), str) else ""
     if e["state"] == "withdrawn":
         text = re.sub(r"^\s*withdrawn\s*[—–:-]\s*", "", text, flags=re.I)  # tolerate a repeated leading word
@@ -286,8 +314,20 @@ def render_answered(e):
     if valid_pointer(e.get("owned_by")):
         ob = e["owned_by"]
         owner = f' <span class="date">(owned by {inline(ob["project"])} {ck(ob["id"])})</span>'
+    words = ""
+    gi = e.get("given_in")
+    if isinstance(e.get("operator_words"), str) and e["operator_words"].strip() and isinstance(gi, dict):
+        ref = inline(gi.get("ref", ""))
+        src = f"relayed, not first-hand: {ref}" if gi.get("channel") == "relayed" else f'{inline(gi.get("channel", ""))}: {ref}'
+        if isinstance(e.get("recorded_by"), str) and e["recorded_by"].strip():
+            src += f", recorded by {inline(e['recorded_by'])}"
+        words = (f' <span class="words"> — <strong>Words:</strong> “{inline(e["operator_words"])}” '
+                 f'<span class="src">({src})</span></span>')
+    elif (words_since is not None and e.get("state") == "answered"
+          and parse_dt(e["answered_on"]) < words_since):
+        words = ' <span class="nowords"> — words not recorded</span>'
     return (f'<li><span class="id">{ck(e["id"])}</span> <span class="date">({inline(e["answered_on"])})</span>{ledger_level(e)} '
-            f'— {inline(e["title"])} — <strong>Ruling:</strong> {ruling}{owner}</li>')
+            f'— {inline(e["title"])} — <strong>Ruling:</strong> {ruling}{owner}{words}</li>')
 
 
 MISSING = '<em class="missing">missing; see Needs repair</em>'
@@ -326,8 +366,9 @@ def css_block(tokens):
     return "".join(f"    --{k}: {v};\n" for k, v in tokens.items())
 
 
-def render(d, fragment=False, errors=()):
+def render(d, fragment=False, errors=(), require_operator_words_since=None):
     tz = html.escape(str(d.get("tz_label", "")), quote=True)
+    words_since = parse_dt(require_operator_words_since) if require_operator_words_since is not None else None
     updated = parse_dt(d.get("updated")) or datetime.now().replace(second=0, microsecond=0)
     raw = d.get("entries") if isinstance(d.get("entries"), list) else []
     entries = [e for e in raw if renderable(e)]
@@ -346,9 +387,15 @@ def render(d, fragment=False, errors=()):
     theme_dark = d.get("theme_dark") if isinstance(d.get("theme_dark"), dict) else {}
     light = dict(TOKENS, **{k: v for k, v in theme.items() if k in TOKENS})
     dark = dict(TOKENS_DARK, **{k: v for k, v in theme_dark.items() if k in TOKENS})
+    # Styles for the operator's words are emitted only on a page that shows them, so a desk
+    # without the fields renders exactly as it did before the feature.
+    uses_words_css = any(
+        (isinstance(e.get("operator_words"), str) and e["operator_words"].strip() and isinstance(e.get("given_in"), dict))
+        or (words_since is not None and e.get("state") == "answered" and parse_dt(e["answered_on"]) < words_since)
+        for e in answered)
     style = (f"<style>\n  :root {{\n    color-scheme: light dark;\n{css_block(light)}  }}\n"
              f"  @media (prefers-color-scheme: dark) {{\n    :root:not([data-theme=\"light\"]) {{\n{css_block(dark)}    }}\n  }}\n"
-             f"  :root[data-theme=\"dark\"] {{\n{css_block(dark)}  }}\n{CSS}{REPAIR_CSS if errors else ''}</style>")
+             f"  :root[data-theme=\"dark\"] {{\n{css_block(dark)}  }}\n{CSS}{REPAIR_CSS if errors else ''}{WORDS_CSS if uses_words_css else ''}</style>")
 
     def section(sid, heading, note, body):
         return (f'<section class="group" aria-labelledby="{sid}-heading"><h2 id="{sid}-heading">{heading}</h2>'
@@ -358,7 +405,7 @@ def render(d, fragment=False, errors=()):
     decide_body = "".join(render_open(e, tz) for e in sort_open(open_decide) + [p for p in pointers if p["kind"] == "decide"]) or empty
     do_body = "".join(render_open(e, tz) for e in sort_open(open_do) + [p for p in pointers if p["kind"] == "do"]) or empty
     team_body = ('<ul class="ledger team">' + "".join(render_team(e) for e in team) + "</ul>") if team else '<p class="group-note">No team decisions recorded yet.</p>'
-    answered_body = ('<ul class="ledger">' + "".join(render_answered(e) for e in answered) + "</ul>") if answered else '<p class="group-note">Nothing answered yet.</p>'
+    answered_body = ('<ul class="ledger">' + "".join(render_answered(e, words_since) for e in answered) + "</ul>") if answered else '<p class="group-note">Nothing answered yet.</p>'
 
     examples = []
     for e in open_decide[:2]:
@@ -412,10 +459,18 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true", help="validate only")
     ap.add_argument("--require-decision-levels", action="store_true",
                     help="require work/initiative/portfolio qualification on every open Decide, including pointers")
+    ap.add_argument("--require-operator-words-since", metavar="YYYY-MM-DD", default=None,
+                    help="refuse an answered ask on or after this date unless it carries the operator's words and a first-hand source")
     args = ap.parse_args(argv)
+    if args.require_operator_words_since is not None and not (
+            re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.require_operator_words_since)
+            and parse_dt(args.require_operator_words_since)):
+        ap.error("--require-operator-words-since must be a date, YYYY-MM-DD")
+    since = args.require_operator_words_since
     with open(args.data, encoding="utf-8") as f:
         d = json.load(f)
-    errs = validate(d, require_decision_levels=args.require_decision_levels)
+    errs = validate(d, require_decision_levels=args.require_decision_levels,
+                    require_operator_words_since=since)
     if errs:
         print("Desk data does not satisfy the contract:", file=sys.stderr)
         for e in errs:
@@ -427,7 +482,7 @@ def main(argv=None):
         n = len(d["entries"])
         print(f"ok: {d['project']} Check-in Desk, {n} entries, highest id CK-{max((e['id'] for e in d['entries']), default=0)}")
         return 0
-    out = render(d, fragment=args.fragment, errors=errs)
+    out = render(d, fragment=args.fragment, errors=errs, require_operator_words_since=since)
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:
             f.write(out)

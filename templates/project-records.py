@@ -126,7 +126,23 @@ def load_config(root):
         required_text(config.get("tracker_binding"), "tracker_binding")
     if not isinstance(config.get("desk_requires_decision_levels", False), bool):
         raise RecordError("records.json: desk_requires_decision_levels must be true or false")
+    since = config.get("desk_requires_operator_words_since")
+    if since is not None and not (isinstance(since, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", since)):
+        raise RecordError("records.json: desk_requires_operator_words_since must be an ISO date, YYYY-MM-DD")
+    if since is not None:
+        try:
+            datetime.strptime(since, "%Y-%m-%d")
+        except ValueError:
+            raise RecordError("records.json: desk_requires_operator_words_since must be an ISO date, YYYY-MM-DD")
     return config
+
+
+def desk_options(config):
+    """Desk renderer options declared in records.json."""
+    options = {}
+    if config and config.get("desk_requires_operator_words_since"):
+        options["require_operator_words_since"] = config["desk_requires_operator_words_since"]
+    return options
 
 
 @contextmanager
@@ -164,6 +180,8 @@ def validate(name, data, config=None):
     try:
         strict = bool(config and config.get("desk_requires_decision_levels"))
         options = {"require_decision_levels": True} if name == "desk" and strict else {}
+        if name == "desk":
+            options.update(desk_options(config))
         errors = renderer(name).validate(data, **options)
     except (TypeError, ValueError, KeyError, AttributeError) as exc:
         raise RecordError(f"{name}: invalid record shape: {exc}")
@@ -229,6 +247,8 @@ def publish(root, config, data):
     for name, value in data.items():
         options = ({"archive_binding": config["tracker_binding"]}
                    if name == "work" and config["mode"] == "external-tracker" else {})
+        if name == "desk":
+            options.update(desk_options(config))
         output = renderer(name).render(value, **options).encode("utf-8")
         atomic_bytes(inside(root, config["resources"][name]["view"]), output)
         receipts[name] = {"source_revision": digest(value),
