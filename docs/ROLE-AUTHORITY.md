@@ -66,7 +66,7 @@ Owns:
 Must not:
 
 - collapse observed behavior into root cause without evidence
-- rewrite the requirement to fit observed behavior
+- rewrite the requirement or the stated intent to fit observed behavior
 - act as the default owner of routine local proof that belongs to Fixer
 - directly change Velocity lifecycle policy while validating product work
 

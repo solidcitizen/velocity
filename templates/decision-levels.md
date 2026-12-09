@@ -13,7 +13,7 @@ and obligations come from its charter and accountable owners, not from this voca
 
 | Decision level | Question it owns | Typical authoritative record | Lightweight participation |
 | --- | --- | --- | --- |
-| Strategy | What outcomes should we pursue, for whom, and within which values and constraints? | Charter, mission, accepted goals | Link the existing purpose and goal owner. Goal-setting methods are under bounded discovery; see the [charter](../proposals/2026-10-04-strategic-goal-setting-charter.md). |
+| Strategy | What outcomes should we pursue, for whom, and within which values and constraints? | Charter, mission, stated intent, accepted goals | Link the existing purpose and goal owner. Goal-setting methods are under bounded discovery; see the [charter](../proposals/2026-10-04-strategic-goal-setting-charter.md). |
 | Portfolio / investment | Which efforts merit starting, continuing, changing, or stopping, and what capacity may they consume? | Portfolio decisions, investment envelopes, business cases where needed | Name the selection authority and existing capacity assumption; a separate portfolio system is optional. |
 | Initiative / program / project | How will this effort achieve its outcome, across stages, dependencies, and risks? | Initiative plan, roadmap, program plan, gate decisions | A bounded project goal and next review can be sufficient. |
 | Work execution | What action is ready, who owns it, what blocks it, and what proves completion? | `TODO.md`, structured Work Board, or a chosen tracker | Use the [work-management contract](work-management.md) in one authoritative queue. |
@@ -157,7 +157,7 @@ These fields are optional outside that profile and do not replace the existing f
 
 **Authority over goals and investment decisions (experimental).** For adopters of this profile, the
 core rule in [Artifact Authority Boundaries](../docs/ARTIFACT-AUTHORITY-BOUNDARIES.md), that agents may not
-freely rewrite the requirements and criteria that judge their work, extends to goals, portfolio selections, investment envelopes, and gate rulings. Their
+freely rewrite the requirements and criteria that judge their work, extends to stated intent, goals, portfolio selections, investment envelopes, and gate rulings. Their
 authority is the owner named in the project charter or upstream governance, not automatically
 the work item's editor or Coordinator. Agents may prepare evidence and recommendations;
 changing an accepted goal, commitment, gate criterion, or envelope requires that owner's
@@ -170,7 +170,7 @@ need its own proposal and proof on a real system.
 the profile is adopted: Read the declared decision context before committing or starting
 work. Inherit purpose, owner, capacity/authority, and escalation boundaries; link more specific
 initiative or investment decisions when needed. Keep work state, development stage, and
-investment posture distinct. Revalidate affected work when a governing decision changes.
+investment posture distinct. Revalidate affected work when a governing decision or stated intent changes.
 `TODO.md` may be the authoritative tracker. A rendered board is a view, and a future portfolio
 opportunity is not a task commitment. Routine work within existing authority needs no new gate.
 

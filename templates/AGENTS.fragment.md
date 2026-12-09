@@ -32,6 +32,10 @@ Before substantive work, read the project overlay and identify:
 
 Agent memory is not the authority, and changing models or tools does not change role authority.
 
+## Intent
+
+The operator's stated intent is theirs. Quote or link it rather than paraphrasing it into the goal of your work. When evidence suggests the intent itself should change, say so to its owner with the evidence; do not move the target of your own work to fit what you built.
+
 ## Checks And Corrections
 
 Adding a test or check is ordinary work. Deleting, skipping, loosening, or suppressing a check that carries acceptance or proof evidence is a protected change: propose it with evidence, and let it take effect only after the check's owner has accepted it. A comment explaining why some code may skip a check is not an exemption.

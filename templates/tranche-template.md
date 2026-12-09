@@ -1,6 +1,6 @@
 # Tranche Template
 
-- Goal:
+- Goal: (quote or link the stated intent it serves)
 - Product lifecycle:
 - Feature delivery lifecycle:
 - Layer:
@@ -38,10 +38,11 @@ A small tranche may write the check on one line: "`make test`, covers Class D on
 
 ## Closeout
 
-- Original invariant/operator sentence:
+- Original invariant / stated intent (operator sentence):
 - Scenario proof:
 - Supporting mechanism proof:
 - Accepted revision:
 - Missing proof:
+- Intent finding: (evidence that the stated intent itself should change, sent to its owner; or none)
 - Branch disposition:
 - Process-change disposition:

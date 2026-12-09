@@ -6,13 +6,15 @@ Velocity organizes AI-assisted software delivery by lifecycle stage, abstraction
 
 Use this axis to describe the maturity problem in focus:
 
-- `Requirement capture` - record the operator need, defect, ambiguity, or goal.
+- `Intent capture` - record the owner's intent in their own words: the need, defect, ambiguity, or goal, and what good would look like. Formerly `Requirement capture`.
 - `Translation` - convert the need into explicit product and system responsibilities.
 - `Functional design` - define user-facing behavior, states, and edge cases.
 - `Architecture` - define invariants, ownership, authority boundaries, and durable system shape.
 - `System hardening` - improve resilience, observability, security, performance, and operability.
 - `Stabilization` - close correctness, truthfulness, recovery, and trust gaps.
 - `Operations` - observe and manage deployed runtime behavior.
+
+Intent capture is not only the first stage. A finding at any later stage may show that the intent itself should change. It goes back to the intent's owner, who revises the stated intent or keeps it. See [Iterating On Intent](../MANIFESTO.md#iterating-on-intent).
 
 ## Feature Delivery Lifecycle
 
@@ -29,7 +31,7 @@ Use this axis to describe the stage of the work item:
 
 ## Abstraction Layers
 
-- `L0 Mission` - business goal, human owned.
+- `L0 Mission` - business intent and goals, human owned.
 - `L1 Architecture` - invariants, boundaries, and tradeoffs, human-led/shared.
 - `L2 Tranche` - bounded scope and proof gate, shared/AI-heavy.
 - `L3 Implementation` - code, tests, docs, and local proof, AI-owned within scope.
@@ -80,6 +82,8 @@ Use this frame for substantive work:
 - Next action:
 - Branch hygiene:
 ```
+
+`Goal` restates the target of the work. Quote or link the stated intent it serves: a paraphrase is not the intent.
 
 ## Tranche Sizing
 

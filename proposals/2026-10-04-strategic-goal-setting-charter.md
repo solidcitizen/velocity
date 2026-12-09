@@ -89,7 +89,7 @@ through the review gate, after the evidence period, by the normal proposal path.
    changes any posture, and how often situations are misclassified.
 9. **What earns more authority?** Test that only observed behavior counts as evidence for giving
    any party more authority: a denied action declined, or a self-correction placed on the record.
-   What a party says about its own intent, deference, or confidence counts for nothing toward more
+   What a party says about its own aims, deference, or confidence counts for nothing toward more
    authority. A reviewer may still read a party's stated reasoning as information.
 10. **What can we afford?** How does a capacity envelope (people, money, runway, and AI usage)
     attach to each level, and how is a goal's affordability tested before the goal is adopted?
@@ -99,6 +99,12 @@ through the review gate, after the evidence period, by the normal proposal path.
     and who owns the silence while it sits?
 13. **Who must be told?** What communication obligation comes with adopting, changing, or retiring
     a goal, and who owns it?
+14. **Does iterating on intent drive goal setting?** Treat each goal as the current revision of an
+    owner's stated intent (see the [manifesto](../MANIFESTO.md#iterating-on-intent)). Observe how
+    often intents are revised, on what evidence, and by whom. Observe what work and commitments
+    reopen when they are, and how long a finding that the intent should change waits before its
+    owner rules on it, which is the measure of frozen intent. Compare how often goals set this way
+    are kept, revised, or abandoned with goals set once.
 
 Questions 7 to 9 come from a proposal the maintainer requested from a separate research thread.
 They enter the trial as questions, not rules. Question 8 draws on Dave Snowden's Cynefin framework
@@ -178,6 +184,18 @@ rewriting a goal; or the evidence cannot be summarized without identifying the o
   charter instead of describing goal-setting as uncommitted future work.
 
 No lifecycle rule, role, approval boundary, proof obligation, or schema changes.
+
+## Amendment 2026-12-08: Iterating On Intent
+
+The maintainer made iterating on intent Velocity's paradigm for goal setting (desk CK-88 A; see the
+[intent proposal](2026-12-08-iterating-on-intent.md)). Two changes to this charter follow:
+
+- Research question 14 is added. It asks whether goals set by iterating on intent behave
+  differently from goals set once, and how to measure frozen intent.
+- Question 9 says "aims" where it said "intent", because intent is now a defined term for what an
+  owner is trying to achieve, not a party's claim about itself. The question is otherwise unchanged.
+
+Decision rights, exclusions, capacity, the evidence contract, and the review gate are unchanged.
 
 ## Proof and Disposition
 

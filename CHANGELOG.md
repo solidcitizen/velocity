@@ -11,6 +11,43 @@ rather than a moving branch. Versions are canon releases, not software:
 
 ## [1.12.0] — planned
 
+### Added — Direction: iterating on intent as the goal-setting paradigm
+
+- The manifesto makes iterating on intent the paradigm for goal setting.
+  - Intent is what an owner is trying to achieve and what good looks like, in their own words. A
+    goal is its current revision, committed to for a period with measures.
+  - Evidence from each cycle may change the work or the intent. Only the owner revises an intent, in
+    their own words, and what was derived from an earlier revision is revisited.
+  - Two failures are named: drifting intent and frozen intent.
+  - One table separates intent, goal, requirement, and acceptance criterion.
+  - The proposal records ten gaps and nuances with their dispositions; three stay open.
+- The management reference's review loop, released in 1.9.0, now reads the stated intent and its
+  revision, and can send a finding about the intent to its owner. Before, the loop adjusted plans
+  beneath a purpose it took as given.
+- The goal-setting charter gains research question 14, and its question 9 says "aims".
+- The lineage credits two parallels: commander's intent and Bungay's *The Art of Action*.
+
+### Clarified — The stated intent
+
+- "Stated intent" is adopted as a defined term, and the operator sentence keeps its old name beside
+  the new one.
+- The first product-lifecycle stage is renamed `Intent capture`, and any later stage may send a
+  finding back to the intent's owner.
+- The authority boundaries, proof model, role authority, task frame, and the tranche, review-pack,
+  handoff, issue, initiative, and decision-levels templates use the new term.
+- The task frame's and tranche's `Goal` quotes or links the stated intent.
+- The tranche closeout gains an `Intent finding:` line.
+- The closeout states the revision the work was accepted against when the owner revised the intent
+  during the work.
+- The agent entry fragment gains a short *Intent* section.
+
+**MINOR**: relabelled terms with their old names kept, direction, should-doctrine, one optional
+template line, and one closeout line that applies only when the intent was revised. Nothing that
+conformed before stops conforming. See the [proposal](proposals/2026-12-08-iterating-on-intent.md).
+
+Approved by Mike as Velocity Maintainer on 2026-12-08 (desk CK-89 A) and merged via PR #28 by the
+CPO session under Delegated Mechanics.
+
 ### Added — Direction: the operating-model layer of entity development
 
 - The manifesto records the middle of the entity lifecycle: an operating design that states how

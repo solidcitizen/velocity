@@ -34,7 +34,7 @@ who may change the goal, who may change the criteria, what bounds a piece of wor
 proof that it is done, who owns a decision, and how automation is allowed to expand. Software
 delivery is the first system Velocity was applied to. It is not the definition.
 
-**The same five questions recur at every scale.** What are we trying to do; who decides; what is
+**The same five questions recur at every scale.** What are we trying to do (the intent); who decides; what is
 being done now; how do we know it is done; what did we learn. From one project, to a function, to
 a company, to a portfolio of them, the actors change and the questions do not. That recurrence is
 the evidence that the substrate is real rather than domain-specific. At the scale of an entity the
@@ -95,6 +95,85 @@ experience across private projects, described in the
 [development history](LINEAGE-AND-ADJACENT-WORK.md#development-history-and-historical-claims);
 it is not independently reproducible evidence, and it authorizes no rule change on its own.
 
+## Iterating On Intent
+
+Direction set by the maintainer in December 2026: iterating on intent is Velocity's paradigm for
+goal setting. It comes before the operating-model layer below, because an organization's design and
+objectives are intent at that scale. It changes no rule on its own.
+
+**Intent.** Intent is what an owner is trying to achieve and what good would look like, in the
+owner's own words. It answers the first of the five questions, "what are we trying to do", and it
+exists at every level: an organization's purpose and goals, an initiative's outcome, the need behind
+one piece of work. Velocity calls the recorded form the *stated intent*. For a piece of work it has
+been called the operator sentence, which has been a protected artifact from the start.
+
+**Iterating on intent is the paradigm.** A goal is not set once and then executed. It is the current
+statement of an intent, committed to for a period and given measures. Each cycle produces evidence,
+and the evidence is compared with the intent. A difference is a finding, and it can point either
+way: the work missed the intent, or the intent was wrong, incomplete, or overtaken by what was
+learned. Setting goals is iterating on intent with commitments attached. The build-measure-learn
+loop above has the same shape: to persevere is to keep the intent, and to pivot is to revise it.
+
+**Two failures bracket it.** In *drifting intent*, the work quietly rewrites the intent to match
+what was built. Velocity was built against this failure, and its protections all aim at it. In
+*frozen intent*, an intent that the evidence has overtaken is still pursued because nobody owns the
+question of revising it, so work is delivered to a goal nobody holds anymore. Velocity names the
+first failure and has not named the second. Iterating on intent sits between them: intent changes,
+often, but only on evidence, only by its owner, and in the owner's own words.
+
+**What separated write authority adds.** Newer AI-era methods use the word intent and treat it as
+the source from which specifications, plans, and tests are derived. They say less about who may
+change it. Velocity's core rule supplies that:
+
+- Anyone, agents included, may propose a revision to an intent, with evidence. Proposing is
+  valuable: restating an intent back to its owner, finding its contradictions, and suggesting how to
+  measure it are things agents do well.
+- Only the intent's owner revises it, in their own words. A paraphrase is not the intent.
+- Each revision can be identified, so work can say which revision it serves. What was derived from
+  an earlier revision is revisited when the intent changes, just as an acceptance is revisited when
+  the work changes.
+
+**Intent, goal, requirement, criterion.** Four words that are easy to blur:
+
+| Term | What it is | Where it lives in Velocity |
+|---|---|---|
+| Intent | what the owner is trying to achieve and what good looks like, in their words | the stated intent: the operator sentence for work, purpose and accepted outcome for an initiative, charter and goals for an organization |
+| Goal | an intent committed to for a period, with measures | strategy-level goals, key results, an initiative's benefit review |
+| Requirement | a checkable statement derived from intent | the requirement levels of the proof model's V-model mapping |
+| Acceptance criterion | the test that a requirement is met for one piece of work | a tranche's acceptance criteria and proof mapping |
+
+Revising an acceptance criterion never changes the intent. Revising the intent can retire
+requirements and criteria.
+
+**Where the iteration happens.** The decision levels and the standing review loop released in 1.9.0
+(frame, select, execute, assess, decide and adjust, at work, initiative, and portfolio level) were
+built for goal-driven management. They left goal setting itself as future work: the loop read the
+accepted purpose as given and adjusted plans beneath it. Iterating on intent completes that loop.
+Its last step may now send a finding to the intent's owner and revise the intent, not only the plan.
+See the [management reference](examples/management-reference/README.md#the-standing-method).
+
+**Terms.** Velocity keeps "requirement" for checkable statements and adopts "intent" and "stated
+intent" as defined terms. Two labels change because the old ones implied that intent is captured
+once, at the start: the first product-lifecycle stage becomes *Intent capture*, and the operator
+sentence is called the stated intent, with its old name kept beside it. Either way the record keeps
+the owner's exact words.
+
+**The gaps it exposes.** Carrying the paradigm through the canon shows where Velocity treated intent
+as fixed. It does not yet separate who owns a stated intent from who keeps its record, or say how
+an intent's revision is identified. It does not say what happens to a period's commitments when the
+intent behind them changes, how intent written by an agent that breaks a larger intent into work
+gets accepted, or how frozen intent is noticed. The
+[proposal](proposals/2026-12-08-iterating-on-intent.md) records each gap with its disposition. Some
+are settled there and the rest stay open, which is the paradigm applied to Velocity itself.
+
+Against the five tests for the core: the paradigm is stated without naming a kind of system
+(test 1). Who may revise an intent is a boundary; how to restate or measure one is practice
+(test 2). The protected operator sentence is released canon and is used by consuming projects, and
+the maintainer's decision log for Velocity records rulings that revise its direction on evidence.
+A loop in which intent revisions are numbered has not yet run anywhere (test 3). There is no new
+operator surface (test 4), and the paradigm consumes the core (test 5). Parallels in earlier work
+are credited in the [lineage](LINEAGE-AND-ADJACENT-WORK.md#imported-lineage).
+
 ## The Operating-Model Layer
 
 Direction set by the maintainer in December 2026. It fills in the entity half of "One Core, Two
@@ -109,7 +188,8 @@ Lifecycles" and changes no rule.
 5. Objectives and key results for a year or a quarter, delivered through execution.
 
 Most of the effort goes into the last layer. Every layer above it is where the learning from
-execution lands. Velocity already holds both ends: the strategy level and the goal-setting
+execution lands. That is iterating on intent at the scale of an organization; see
+[Iterating On Intent](#iterating-on-intent). Velocity already holds both ends: the strategy level and the goal-setting
 charter at the top, and the Work Board, the initiative record's benefit-review fields, the
 Check-in Desk and the proof model at the bottom. The middle is missing: the design of how the
 organization runs, its operations measured against that design, and a governed way to change

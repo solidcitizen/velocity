@@ -3,7 +3,7 @@
 - Issue:
 - Product outcome:
 - Operator-visible change:
-- Original invariant/operator sentence:
+- Original invariant / stated intent (operator sentence):
 - Lane:
 - Proof class:
 - Branch/PR:
