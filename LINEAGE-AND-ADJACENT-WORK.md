@@ -60,6 +60,15 @@ authority over goals, criteria, and rules with a human. Neither work is a method
 implements, and neither author has reviewed this standard. See the
 [manifesto](MANIFESTO.md#one-core-two-lifecycles) for the direction those influences inform.
 
+Two parallels to the December 2026 direction, named rather than adopted: Stafford Beer's Viable
+System Model (*Brain of the Firm*, 1972; *The Heart of Enterprise*, 1979), in which every viable
+system contains viable systems and is contained in one, the same recursion the operating-model
+layer describes when it says which side is design and which is operations depends on where you
+stand; and A. G. Lafley and Roger Martin's *Playing to Win* (2013), whose strategy questions sit
+behind the layer of strategic choices. Velocity takes neither work's vocabulary or method, and
+neither author has reviewed this standard. See the
+[manifesto](MANIFESTO.md#the-operating-model-layer).
+
 ## Management and AI Practice Reviewed 2026-09-21
 
 Velocity's experimental decision-level and portable-records templates, and the

@@ -95,6 +95,102 @@ experience across private projects, described in the
 [development history](LINEAGE-AND-ADJACENT-WORK.md#development-history-and-historical-claims);
 it is not independently reproducible evidence, and it authorizes no rule change on its own.
 
+## The Operating-Model Layer
+
+Direction set by the maintainer in December 2026. It fills in the entity half of "One Core, Two
+Lifecycles" and changes no rule.
+
+**The chain.** Building an organization runs through five layers:
+
+1. Goals, turned into clear objectives.
+2. Strategic choices: where the organization concentrates and how it expects to succeed there.
+3. The operating design needed to deliver those choices.
+4. Operations: the organization as it actually runs.
+5. Objectives and key results for a year or a quarter, delivered through execution.
+
+Most of the effort goes into the last layer. Every layer above it is where the learning from
+execution lands. Velocity already holds both ends: the strategy level and the goal-setting
+charter at the top, and the Work Board, the initiative record's benefit-review fields, the
+Check-in Desk and the proof model at the bottom. The middle is missing: the design of how the
+organization runs, its operations measured against that design, and a governed way to change
+the design.
+
+**The operating design.** A versioned, reviewable statement of how the organization intends to
+run. It says who is accountable for what. It names the units that each own a domain and its
+records, the processes that cross units and their handoffs, and the rules that must hold. It says
+which system keeps the authoritative copy of each kind of record. It points to where records
+live and does not copy them. Not every source of truth lives in the design, but the design says
+where each one is and how changes to it are reviewed.
+
+**Operations, measured against the design.** A difference between the design and what actually
+happens is a finding, not noise. It is recorded with the rule at stake, its evidence and an owner,
+and it starts a change. The change may fix operations, or it may fix the design: the design is a
+hypothesis, tested by the organization's own results and by the systems around it. Adopting a
+design establishes mandate and decision rights. It does not establish that anything works. What
+the design intends, what people actually do, and what can be shown with evidence are three
+different claims, and a practice with weak evidence is not the same as a practice that does not
+exist. This is the [proof model](docs/PROOF-MODEL.md) applied to an organization, and it needs no
+new vocabulary.
+
+**Which side is which depends on where you stand.** One system's design is part of another
+system's operations. An investor treats a startup's design and execution together as something
+its own design evaluates. Customers' contracts, auditors, boards and regulators impose
+constraints that enter an organization's design, and a unit inside it, such as a function, can
+keep a design and operations of its own. The same rules apply at every level: the five questions
+above, recurring again.
+
+**Four levels kept apart.** Mixing these causes most of the confusion in practice:
+
+| Level | What it holds | Where it sits in Velocity |
+|---|---|---|
+| The method | the principles, the split between design and operations, how the design changes | Velocity's core and its two lifecycles |
+| The organization's design | objectives, strategic choices, organizational and process design, rules | a new record between strategy and initiative (candidate) |
+| Status against the design | what is in place, how mature it is, what can be shown | the proof model applied to the organization: observed versus claimed |
+| Objectives for the period | this year's or this quarter's key results | strategy-level goals carried into initiative benefit-review fields |
+
+Evidence from execution revises the organization's design when the design was wrong. It revises
+the method when the method failed, for example when something could not be observed or a change
+was not caught. The four levels map onto what Velocity already has, plus one new record. They are
+not another ladder beside the decision levels and the L0–L5 abstraction layers.
+
+**Why it matters for objectives.** Deriving objectives and key results takes five inputs: the
+organization's goals, the time period, its limits (people, money, runway and AI usage), the key
+decisions of the period, and the organization's design. Velocity has a place for the first four,
+some of them so far only as research questions in the goal-setting charter. It has none for the
+fifth, and without it a key result cannot be traced to the unit or process that must deliver it.
+A template that derives key results produces proposals, not goals. A derived key result stays
+labelled proposed until its named owner adopts it, and no goal-setting method enters the canon
+before the charter's review gate.
+
+**A template, not a constraint.** At Entity scope Velocity offers an operating design as a
+starting point. It does not constrain what an organization decides. An organization may follow
+the template or depart from it; a departure is its own choice and is evidence for Velocity. The
+core's rules are unchanged: agents propose changes to the design and never adopt them, and write
+authority over the design stays with the human who owns it.
+
+**What comes next.** Each step goes through the normal proposal path:
+
+1. This direction.
+2. Experimental, opt-in templates at Entity scope, each with a synthetic example. First a
+   portfolio view: one read-only page that rolls up every desk and board an operator owns, by
+   needed-by date, which already runs in practice in two versions. Then an operating-design
+   record, the design-change lifecycle, a maturity rubric for processes, and a drift-check record
+   that a person, a scheduled agent or a monitoring tool can run.
+3. Rules only after evidence, through a review gate like the goal-setting charter's.
+
+Against the five tests for the core: the material is stated without naming a kind of system
+(test 1). The split between design and operations, the source-of-truth rule, and who may change
+the design are boundaries, and later candidates for the core; the change stages, the rubric and
+the drift-check record are practices, and belong in templates (test 2). The design-change
+lifecycle and its finding register have run in one consuming organization, the rubric on two of
+its processes, and the drift check not yet (test 3). The portfolio view arrives as a proposal,
+not a local variant (test 4). The layer consumes the core and adds no core of its own (test 5).
+
+The practice behind this direction is the maintainer's and one consuming organization's,
+reported rather than independently reproducible. It authorizes no rule change on its own.
+Parallels in earlier work are credited in the
+[lineage](LINEAGE-AND-ADJACENT-WORK.md#imported-lineage).
+
 ## Frontier Velocity Is Built To Address
 
 The wider AI-coding conversation is currently most active and least settled around questions Velocity already has substrate for:
