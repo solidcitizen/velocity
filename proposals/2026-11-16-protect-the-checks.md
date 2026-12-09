@@ -4,7 +4,7 @@
   weakening a check that carries acceptance or proof-mapping evidence is a change to that protected
   artifact. Add proof-model doctrine for protecting checks and for turning operator corrections
   into bindings, and add an opt-in reference template a project can bind with its own platform.
-- Status: Proposed; awaiting maintainer review.
+- Status: Proposed; revised 2026-12-08 (desk CK-80 D); awaiting maintainer review.
 - Date: 2026-11-16
 - Mode: Process evolution
 - Proposed version: 1.12.0 (minor)
@@ -35,7 +35,8 @@
 - Affected control plane: Delivery (proof and acceptance) and Shared (authority boundaries).
 - Affected protected artifacts: `docs/PROOF-MODEL.md`, `docs/ARTIFACT-AUTHORITY-BOUNDARIES.md`,
   `docs/ROLE-AUTHORITY.md`, `templates/AGENTS.fragment.md`; new `templates/protected-checks.md`,
-  linked from `docs/INDEX.md` and `docs/PROJECT-ADOPTION-GUIDE.md`; `CHANGELOG.md`.
+  linked from `docs/INDEX.md` and `docs/PROJECT-ADOPTION-GUIDE.md`; `CHANGELOG.md`. Not protected:
+  `LINEAGE-AND-ADJACENT-WORK.md` (attribution).
 - Proposed disposition: Velocity repo proposal; one pull request.
 - Authority owner: Mike, Velocity Maintainer. Merge and release follow his approval.
 - Project-specific or reusable: reusable. Names no project, tool, platform, or account.
@@ -62,10 +63,35 @@
    of each repeated correction whether it can be designed out or checked first.
 4. **Agent entry fragment.** A short *Checks And Corrections* section, so agents read the rule where
    they start.
-5. **New template, Protected Checks.** List the protected checks with owners; require the owner's
-   review on the hosting platform; fail weakening automatically in the gate; guard the detector;
+5. **New template, Protected Checks.** List the protected checks with owners; freeze the accepted
+   target with a fingerprint; require the owner's review on the hosting platform; fail weakening automatically in the gate; guard the detector;
    record the enforcement level in the register; keep a correction record whose prose column should
    shrink over time. Includes the solo-operator case.
+
+## Revision 2026-12-08: After Comparing AWS's AI-DLC
+
+The maintainer asked how this proposal compares with AWS's AI-DLC workflows on the same point, and
+which claims hold up. Version 2.0 (checked at commit `a976258`) already does three things.
+
+- It fingerprints the human-approved plan and test instructions, and reopens approval when they
+  change under its strict policy.
+- During autonomous runs it can compare one designated test file with its approved baseline.
+- It states that weakening a quality target is never an acceptable fix.
+
+So Velocity is not ahead on enforcement, and claiming to have originated this protection would be
+misplaced. The maintainer chose to amend before approval (desk CK-80 D):
+
+1. **Freeze the accepted target.** The proof model gains *Record what was accepted*. The template
+   gains step 2: a fingerprint of the acceptance criteria, the proof mapping, and the checks that
+   carry them, kept with the acceptance record. A later difference that only adds checks passes;
+   any other needs the owner or a revert. The acceptance does not cover changed content.
+2. **Precise wording.** Weakening a check changes the proof that a criterion is met, not the
+   criterion itself.
+3. **The detector is labelled not yet piloted.** It will be piloted in one consuming project after
+   release, and what it catches and misses comes back as evidence.
+4. **Attribution.** The lineage credits the fingerprint to AI-DLC 2.0 and refreshes the dated
+   comparison row. Velocity's claim on this point is scope and authority: every check that carries
+   acceptance evidence, an owner-accepted path for a legitimate weakening, and no engine.
 
 ## Compatibility
 
@@ -95,8 +121,9 @@ the alternative is to keep it out of this release and ship the doctrine and temp
 
 ## Proof and Disposition
 
-Prepared on branch `proposal/protect-the-checks` from `main` at v1.11.0. `git diff --check` clean;
-internal links and anchors checked; renderer tests pass unchanged (no code change).
+Prepared on branch `proposal/protect-the-checks` from `main` at v1.11.0 and revised on 2026-12-08.
+`git diff --check` clean; internal links and anchors checked, including the new lineage anchor;
+renderer tests pass unchanged (no code change).
 
 ## Decision
 

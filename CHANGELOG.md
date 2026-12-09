@@ -17,13 +17,18 @@ rather than a moving branch. Versions are canon releases, not software:
   section defines weakening (delete, skip, disable, loosen, suppress, exempt, narrow the gate),
   treats a written justification as a weakening rather than an exemption, and puts the protection
   outside the builder's write authority, with the detector guarding itself. Where one session can
-  change code, tests, and gate together, the protection is recorded as `HOPE`.
+  change code, tests, and gate together, the protection is recorded as `HOPE`. Weakening a check
+  changes the proof that a criterion is met, not the criterion. A fingerprint of what was accepted
+  makes a later change visible, and the acceptance does not cover the changed content.
 - Proof model: an operator's correction to an agent is an invariant. It is designed out first,
   checked automatically second, and written down only when neither is possible yet, with the
   reason. The prose is retired once a check replaces it.
 - New opt-in template, [Protected Checks](templates/protected-checks.md): protected-check list with
-  owners, required owner review, an automatic weakening detector, enforcement level in the register,
-  a correction record, and the solo-operator case. Names no tool.
+  owners, a fingerprint of the accepted target, required owner review, an automatic weakening
+  detector (marked as not yet piloted), enforcement level in the register, a correction record, and
+  the solo-operator case. Names no tool.
+- Lineage: the fingerprint is adapted from AWS's AI-DLC workflows 2.0 and credited there, with the
+  dated comparison refreshed. Velocity claims scope and authority on this point, not origination.
 - Agent entry fragment: a short *Checks And Corrections* section.
 
 ### Clarified — Weakening a check is a change to the artifact it carries
