@@ -4,7 +4,7 @@
 - State:
 - Goal:
 - Invariant violated:
-- Operator sentence / scenario:
+- Stated intent (operator sentence) / scenario:
 - Lane:
 - Mode:
 - Proof required:

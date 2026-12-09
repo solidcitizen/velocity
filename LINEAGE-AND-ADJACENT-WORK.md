@@ -69,6 +69,16 @@ behind the layer of strategic choices. Velocity takes neither work's vocabulary 
 neither author has reviewed this standard. See the
 [manifesto](MANIFESTO.md#the-operating-model-layer).
 
+Two parallels to iterating on intent, also named rather than adopted. In military mission command,
+the *commander's intent* states the purpose and the desired end state of an operation, so that
+people can act when the plan no longer fits (U.S. Army ADP 6-0, *Mission Command*, 2019). Stephen
+Bungay's *The Art of Action* (2011) carries the idea into business management: intent is briefed
+down and briefed back at each level, and refined as the gaps between plans, actions, and outcomes
+show. Current AI-era methods use the same word. AWS's AI-DLC workflows keep a record per intent, and
+GitHub's Spec Kit calls its approach intent-driven development. What Velocity adds is the boundary of
+who may revise an intent. Velocity takes no method from these sources, and their authors have not
+reviewed this standard. See the [manifesto](MANIFESTO.md#iterating-on-intent).
+
 ## Management and AI Practice Reviewed 2026-09-21
 
 Velocity's experimental decision-level and portable-records templates, and the

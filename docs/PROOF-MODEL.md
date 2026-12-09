@@ -67,7 +67,7 @@ Use the V-model to map requirement level to proof level:
 
 | Requirement level | Proof level |
 | --- | --- |
-| Operator sentence / user workflow | scenario acceptance proof |
+| Stated intent (operator sentence) / user workflow | scenario acceptance proof |
 | Cross-component system contract | system/API/runtime proof |
 | Component behavior | integration proof |
 | Mechanism or helper behavior | unit/static/design proof |
@@ -88,7 +88,7 @@ Every closeout should include:
 
 ```md
 Proof mapping:
-- <invariant or operator sentence> -> <direct test/check/evidence> -> <Enforcement: PREVENT|DETECT|RUNTIME_GUARD + file:line>
+- <invariant or stated intent> -> <direct test/check/evidence> -> <Enforcement: PREVENT|DETECT|RUNTIME_GUARD + file:line>
 - <touched invariant not yet bound> -> deferred to <owner> by <date or gate>
 ```
 
@@ -239,6 +239,7 @@ A proof or an acceptance is about one version of the work. Every proof and every
 - **A later change reopens it.** A change to the covered work after the proof or acceptance reopens it for the changed scope. A trivial change may be accepted again with a short note; it is never silently inherited.
 - **A changed check reopens what it has not yet accepted.** A change to the check itself (its command, fixture, or threshold) reopens the proofs it produced for work not yet accepted. Work already accepted keeps its acceptance, and the record says which check accepted it.
 - **The target is covered the same way.** The fingerprint in [Protect The Checks From The Change They Judge](#protect-the-checks-from-the-change-they-judge) makes a change to the accepted criteria, proof mapping, or checks visible.
+- **Intent is covered the same way.** Acceptance criteria and proof mappings derived from a stated intent serve one revision of it. When the intent's owner revises it, what was derived from the earlier revision is revisited for the changed scope. A proof of the old intent is not a proof of the new one. See [Iterating On Intent](../MANIFESTO.md#iterating-on-intent).
 - **Promote what was accepted.** In promotion lanes, the revision promoted must be the revision accepted.
 
 A closeout written before this rule, with no named revision, is read as covering the revision at its closeout date.

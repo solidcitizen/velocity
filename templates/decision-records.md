@@ -10,7 +10,7 @@ for every level.
 
 ## Project decision context
 
-- Purpose / accepted outcome: `<charter or concise statement; owner>`
+- Purpose and stated intent / accepted outcome: `<charter or the owner's own statement, and its revision; owner>`
 - Strategy source: `<record and revision; or stated purpose with its limits>`
 - Portfolio / selection authority: `<upstream record and owner, or combined project owner>`
 - Initiative / plan: `<record and owner; or bounded project goal serves this scope>`

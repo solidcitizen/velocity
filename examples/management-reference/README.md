@@ -10,15 +10,19 @@ baseline for that profile's adopters, not a new requirement for prior conformant
 
 Work, initiative, and portfolio are **management levels** under [Decision Levels](../../templates/decision-levels.md).
 They do not rename Velocity's execution lanes or L0–L5 layers. Strategy supplies accepted
-direction to these levels; strategic goal-setting remains a separate future design effort.
+direction to these levels. Strategic goal-setting is under bounded discovery in its
+[charter](../../proposals/2026-10-04-strategic-goal-setting-charter.md), with
+[iterating on intent](../../MANIFESTO.md#iterating-on-intent) as its paradigm. This loop is where
+that iteration happens at each level.
 
 ## The standing method
 
 At each level, maintain a purpose and mandate, an ordered inventory or plan, a current
 evidence-backed assessment, and a route for decisions with retained rulings. Repeat this loop:
 
-1. **Frame.** Read the accepted purpose, current parent decisions, owners, capacity assumptions,
-   and authority boundaries. Identify the authoritative records and their revisions.
+1. **Frame.** Read the accepted purpose and stated intent, current parent decisions, owners,
+   capacity assumptions, and authority boundaries. Identify the authoritative records and their
+   revisions, including the revision of the intent the work serves.
 2. **Select and authorize.** Classify an input at the level where its decision belongs. A
    potential investment enters the portfolio as a candidate; an action within existing scope
    can enter the work queue. The appropriate owner selects scope and resources. Capture is
@@ -31,7 +35,10 @@ evidence-backed assessment, and a route for decisions with retained rulings. Rep
    or delivered output alone does not establish realized benefit.
 5. **Decide and adjust.** Review on the declared cadence or material change, record the ruling,
    revalidate affected work, and refresh its views. Continue, change, hold, or stop within the
-   applicable authority. Retain history and unresolved obligations through closure/handoff.
+   applicable authority. When the evidence shows that the intent itself is wrong, incomplete, or
+   overtaken, take that finding to the intent's owner, who revises the stated intent or keeps it;
+   adjusting the plan alone leaves the intent frozen. Retain history and unresolved obligations
+   through closure/handoff.
 
 Feedback travels upward as evidence, forecasts, risks, and decision requests. Decisions travel
 downward as scoped authority, priorities, conditions, and limits. Upward reporting should not
