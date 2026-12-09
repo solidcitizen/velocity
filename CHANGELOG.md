@@ -47,8 +47,18 @@ defined terms, at his note.
   owners, a fingerprint of the accepted target, required owner review, an automatic weakening
   detector (marked as not yet piloted), enforcement level in the register, a correction record, and
   the solo-operator case. Names no tool.
-- Lineage: the fingerprint is adapted from AWS's AI-DLC workflows 2.0 and credited there, with the
-  dated comparison refreshed. Velocity claims scope and authority on this point, not origination.
+- Lineage: the fingerprint, the revision binding, and the operator-approved check are adapted from
+  AWS's AI-DLC workflows and credited there, with the dated comparison refreshed. Velocity claims scope and authority on this point, not origination.
+- Proof model: a proof or an acceptance names the revision it covers. A later change reopens it
+  for the changed scope, a changed check reopens the proofs it produced for work not yet accepted,
+  and the revision promoted must be the revision accepted. The review pack gains `Covers revision:`
+  and the tranche closeout `Accepted revision:`.
+- Proof model and tranche template: the check that will produce each proof is named, runnable as
+  written, says what it will not cover, and is accepted before the proof is collected. A narrower
+  check is a proof-mapping change. With no runnable check, the tranche says so and stops.
+- Governance: an operator correction never becomes a rule on its own. One that would change
+  acceptance criteria, proof mapping, or policy takes effect when that artifact's owner accepts it.
+  The template's correction record gains the operator's words, scope, owner, and disposition.
 - Agent entry fragment: a short *Checks And Corrections* section.
 
 ### Clarified — Weakening a check is a change to the artifact it carries

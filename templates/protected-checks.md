@@ -99,12 +99,24 @@ is declared as a change to the proof mapping, with who approved it.
 
 ## Correction Record
 
-Each correction the operator gives an agent gets one line. The goal is to move lines out of the
-prose column over time.
+Each correction the operator gives an agent gets one record, kept with the project's records rather
+than in free-form agent memory. A correction does not become a rule on its own. Beyond the current
+task, it takes effect only when the owner of the rule it touches accepts it (see
+[Governance](../governance/GOVERNANCE.md#process-change-flow)).
 
-| Date | Correction (operator's words) | Rung reached | Where it lives | If prose: why not yet designed out or checked | Prose retired |
-| --- | --- | --- | --- | --- | --- |
-| `<YYYY-MM-DD>` | `<sentence>` | design / check / prose | `<path, rule, or instruction file>` | `<reason>` | yes / no / n/a |
+| Field | What to write |
+| --- | --- |
+| Date | `<YYYY-MM-DD>` |
+| Operator's words | verbatim, with where they were given |
+| What the agent did | the behaviour corrected, with a link |
+| Scope | this task only / project overlay / Velocity policy |
+| Owner | the role with write authority for that scope |
+| Disposition | applied in the overlay (link), proposed to Velocity (link), or kept as a working note with the reason it is not a rule |
+| Rung reached | design / check / prose, per [Turn Corrections Into Bindings](../docs/PROOF-MODEL.md#turn-corrections-into-bindings) |
+| Where it lives | `<path, rule, or instruction file>` |
+| Prose retired | yes / no / n/a |
+
+The goal is to move records off the prose rung over time.
 
 A correction that reaches design or check has its prose version removed from instruction files, so
 two statements of one rule cannot drift apart. Review the prose rows at each process review; a long

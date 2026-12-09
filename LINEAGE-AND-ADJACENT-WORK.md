@@ -223,6 +223,14 @@ coverage floor. It gives a weakening that is legitimate an owner-accepted path. 
 Velocity does not claim to have originated protecting tests from the agent being judged. Checked
 against the repository at commit `a976258` on 2026-12-08.
 
+Two more mechanisms in the same release come from AI-DLC (release v2.11.5, read 2026-12-07). Binding
+a proof or an acceptance to the revision it covers follows its checkpoint protocol, which ties each
+proof to a fingerprint of the current artifacts and to the authorized command. Having the operator
+accept the exact check before it runs, with the tests it will not run stated, follows the same
+protocol. Velocity departs from AI-DLC on corrections: AI-DLC makes an operator's correction a
+permanent guardrail automatically, while Velocity routes it to the owner of the rule it would
+change.
+
 ## Positioning Rule
 
 Velocity can govern work executed through different runtimes and can overlap with other full

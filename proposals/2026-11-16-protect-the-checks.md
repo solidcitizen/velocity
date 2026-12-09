@@ -4,7 +4,7 @@
   weakening a check that carries acceptance or proof-mapping evidence is a change to that protected
   artifact. Add proof-model doctrine for protecting checks and for turning operator corrections
   into bindings, and add an opt-in reference template a project can bind with its own platform.
-- Status: Proposed; revised 2026-12-08 (desk CK-80 D); awaiting maintainer review.
+- Status: Proposed; revised 2026-12-08 (desk CK-80 D, then CK-85 B); awaiting maintainer review.
 - Date: 2026-11-16
 - Mode: Process evolution
 - Proposed version: 1.12.0 (minor)
@@ -93,6 +93,32 @@ misplaced. The maintainer chose to amend before approval (desk CK-80 D):
    comparison row. Velocity's claim on this point is scope and authority: every check that carries
    acceptance evidence, an owner-accepted path for a legitimate weakening, and no engine.
 
+## Revision 2026-12-08: Three Proposals From A Second Comparison Folded In
+
+A second comparison with AI-DLC (release v2.11.5), sent to the maintainer on 2026-12-07, produced six
+proposals. Three build on this one, and the maintainer chose to fold them in rather than ship
+overlapping rules (desk CK-85 B). The other three are decided separately.
+
+1. **Proof and acceptance cover a revision.** A new proof-model section: every proof and acceptance
+   names the revision it covers, a later change reopens it for the changed scope, a changed check
+   reopens the proofs it produced for work not yet accepted, and the revision promoted must be the
+   revision accepted. The fingerprint in *Record what was accepted* is the same rule applied to the
+   target. The review pack gains `Covers revision:`; the tranche closeout gains `Accepted revision:`.
+2. **Agree the check before it runs.** The proof mapping is complete only when the check that will
+   produce each proof is named, runnable as written, states what it will not cover, and is accepted
+   before the proof is collected. A different or narrower check is a proof-mapping change. With no
+   runnable check, the tranche says so and stops. The tranche template's `Expected verification`
+   gains three sub-fields.
+3. **Corrections reach the owner of the rule.** The template's correction table becomes a record
+   with the operator's words, scope, owner, and disposition. Governance gains one paragraph in the
+   process-change flow: a correction never becomes a rule on its own, and one that would change
+   acceptance criteria, proof mapping, or policy waits for that artifact's owner. This is where
+   Velocity deliberately differs from AI-DLC, which turns a correction into a permanent guardrail
+   automatically. No second template.
+
+The agent entry fragment gains two sentences covering all three. The lineage credits AI-DLC for the
+first two mechanisms as well.
+
 ## Compatibility
 
 MINOR by the changelog's rule: additive doctrine, a new template, and clarifications that do not make
@@ -121,7 +147,10 @@ the alternative is to keep it out of this release and ship the doctrine and temp
 
 ## Proof and Disposition
 
-Prepared on branch `proposal/protect-the-checks` from `main` at v1.11.0 and revised on 2026-12-08.
+Prepared on branch `proposal/protect-the-checks` from `main` at v1.11.0, revised on 2026-12-08,
+and brought up to date with `main` after the operating-model direction merged. Before release, one
+real correction from a consuming project is to be taken through the correction record end to end,
+with the project named only in its own records.
 `git diff --check` clean; internal links and anchors checked, including the new lineage anchor;
 renderer tests pass unchanged (no code change).
 
