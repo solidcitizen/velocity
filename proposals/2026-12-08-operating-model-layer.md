@@ -1,6 +1,6 @@
 # The Operating-Model Layer of Entity Development
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-08
 - Authority owner: Mike, Velocity Maintainer
 - Mode: Process evolution
@@ -10,11 +10,13 @@
   is independent of any one company, placed in Velocity: from goals and strategic choices, through
   the design of how the organization operates and the organization as it runs, to the objectives
   and key results delivered through execution. He corrected one term in the brief the same day:
-  the design and the running organization are not to be called "controller and plant". The
+  he never adopted "controller and plant" as the formal terms for the design and the running
+  organization, though the analogy is welcome as description (CK-84 A). The
   framing he did agree to is that which side a thing is on depends on the system in focus, and
   that the framework applies recursively. He approved writing this direction on the Velocity
   Check-in Desk (CK-83 A, 2026-12-08), adding: "all things will evolve; this is a step forward."
-- Disposition: Velocity repo proposal (direction only).
+- Disposition: Velocity repo proposal (direction only); merged via PR #27 on 2026-12-08. Release
+  waits on the maintainer's word, with the other 1.12.0 work.
 - Planned version: 1.12.0 (minor)
 
 ## Change
@@ -60,8 +62,11 @@ approving the pull request accepts them.
    decision-levels template's "recurring operations". "Control plane" keeps the one meaning it
    has in [Control Planes](../docs/CONTROL-PLANES.md), delivery governance and automation
    governance. Using it for the design as well would give it a second meaning, and the consuming
-   organization's records already use it a third way. "Controller and plant" is not used. That
-   either side depends on where you stand is stated in plain words, without the word "plane".
+   organization's records already use it a third way. That either side depends on where you stand
+   is stated in plain words, without the word "plane". "Controller and plant" is not a defined
+   term. The maintainer is sympathetic to the analogy and does not want it dismissed: it belongs in
+   descriptions, not in the formal definitions, because Velocity already has its operating terms
+   (CK-84 A). The manifesto uses it once that way.
 2. **The open Entity Development Lifecycle proposal (pull request 11).** Kept separate; this
    direction does not accept it. Its board half has since shipped as the Work Board (v1.9.0). Its
    peer-exchange half continues as its own proposal, and pull request 11 closes when that one
@@ -96,4 +101,9 @@ Relative links and anchors in the changed files checked by script, including the
 organization's names, the terms the maintainer set aside, and borrowed strategy vocabulary; none
 appears outside this record's own account of the terminology call. `git diff --check` clean.
 
-Branch disposition: `proposal/operating-model-layer`, pull request pending maintainer approval.
+Approved by Mike as Velocity Maintainer on 2026-12-08 (desk CK-84 A), with the note on the
+analogy recorded under call 1, and merged via PR #27 by the CPO session under Delegated Mechanics.
+The release stamp waits for the maintainer's word that the related operating-model updates are
+ready, and goes out with the other 1.12.0 work.
+
+Branch disposition: `proposal/operating-model-layer` merged via PR #27 and deleted.

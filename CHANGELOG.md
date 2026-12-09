@@ -27,6 +27,10 @@ rather than a moving branch. Versions are canon releases, not software:
 **MINOR**: additive direction. No lifecycle rule, role, approval boundary, proof obligation,
 template, or schema changes, and nothing that conformed before stops conforming.
 
+Approved by Mike as Velocity Maintainer on 2026-12-08 (desk CK-84 A) and merged via PR #27 by the
+CPO session under Delegated Mechanics. The control-loop analogy stays in the description, not the
+defined terms, at his note.
+
 ## [1.11.0] — 2026-10-12
 
 ### Added — A discovery charter for strategic goal-setting

@@ -122,8 +122,11 @@ which system keeps the authoritative copy of each kind of record. It points to w
 live and does not copy them. Not every source of truth lives in the design, but the design says
 where each one is and how changes to it are reviewed.
 
-**Operations, measured against the design.** A difference between the design and what actually
-happens is a finding, not noise. It is recorded with the rule at stake, its evidence and an owner,
+**Operations, measured against the design.** Control theory gives a helpful picture: the design
+works like a controller that holds the target, operations like the plant where the work happens,
+and the measured gap between them is the feedback. The picture is description. The defined terms
+are "operating design" and "operations", because they fit the words Velocity already uses. A
+difference between the design and what actually happens is a finding, not noise. It is recorded with the rule at stake, its evidence and an owner,
 and it starts a change. The change may fix operations, or it may fix the design: the design is a
 hypothesis, tested by the organization's own results and by the systems around it. Adopting a
 design establishes mandate and decision rights. It does not establish that anything works. What
