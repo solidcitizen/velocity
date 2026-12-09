@@ -4,7 +4,7 @@
   - Make iterating on intent Velocity's paradigm for goal setting.
   - Adopt "intent" and "stated intent" as defined terms, and carry them through the canon.
   - Record the nuances and gaps the change exposes rather than smoothing them over.
-- Status: Proposed; awaiting maintainer review.
+- Status: Accepted 2026-12-08 (desk CK-89 A).
 - Date: 2026-12-08
 - Authority owner: Mike, Velocity Maintainer
 - Mode: Process evolution
@@ -17,6 +17,8 @@
     through the changes; agree it is mostly terminology, but it likely has deeper nuance in
     places, and may expose gaps (in a good way of our own iterating on intent!)"
 - Proposed version: 1.12.0 (minor), with the other held 1.12.0 work.
+- Disposition: Velocity repo proposal; merged via PR #28 on 2026-12-08. Release waits on the
+  maintainer's word, with the other 1.12.0 work.
 - Affected protected artifacts:
   - `docs/LIFECYCLE-MODEL.md`
   - `docs/ARTIFACT-AUTHORITY-BOUNDARIES.md`
@@ -167,10 +169,15 @@ Prepared on branch `proposal/iterating-on-intent` from `main` at 300d155.
 - The changed files were searched for consuming organizations' names.
 - 37 renderer tests pass (no code change).
 
+Approved by Mike as Velocity Maintainer on 2026-12-08 (desk CK-89 A) and merged via PR #28 by the
+CPO session under Delegated Mechanics. Under the same ruling, the open gaps go on the maintainer's
+work list. The owner-versus-keeper rule (gap 1) comes back as its own proposal after one consuming
+project has tried it. The release stamp waits for the maintainer's word, with the other 1.12.0 work.
+
 ## Decision
 
-- Accepted:
+- Accepted: 2026-12-08, desk CK-89 A
 - Rejected:
 - Deferred:
 - Owner: Mike, Velocity Maintainer
-- Date:
+- Date: 2026-12-08

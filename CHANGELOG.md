@@ -45,6 +45,9 @@ rather than a moving branch. Versions are canon releases, not software:
 template line, and one closeout line that applies only when the intent was revised. Nothing that
 conformed before stops conforming. See the [proposal](proposals/2026-12-08-iterating-on-intent.md).
 
+Approved by Mike as Velocity Maintainer on 2026-12-08 (desk CK-89 A) and merged via PR #28 by the
+CPO session under Delegated Mechanics.
+
 ### Added — Direction: the operating-model layer of entity development
 
 - The manifesto records the middle of the entity lifecycle: an operating design that states how
