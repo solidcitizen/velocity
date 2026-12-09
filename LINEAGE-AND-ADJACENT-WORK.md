@@ -158,7 +158,7 @@ date, so this record does not assign one.
 | Playbook or framework / primary sources | Relevant documented practice | Implication for Velocity |
 | --- | --- | --- |
 | **Anthropic AI-Native SDLC Playbook** — [artifact flow](https://academy.claude.com/courses/ai-native-sdlc-playbook/introduction), [agent evals](https://academy.claude.com/courses/ai-native-sdlc-playbook/continuous-evals-in-ci), [hooks](https://academy.claude.com/courses/ai-native-sdlc-playbook/hooks-as-approval-gates), [maintenance](https://academy.claude.com/courses/ai-native-sdlc-playbook/closing-the-loop-on-metrics) | Accepted artifacts trigger subsequent stages; configuration changes get agent evaluations; deterministic controls bound actions; monitoring feeds new work. Detailed [PR review](https://academy.claude.com/courses/ai-native-sdlc-playbook/ai-in-the-pr-review-loop) and [deployment](https://academy.claude.com/courses/ai-native-sdlc-playbook/ci-cd-integration-and-deployment) plays retain human approval. | Strong convergence on governed automation. Adopt evaluation and transition templates and measured feedback loops. Preserve Velocity's claim-specific proof and artifact ownership. A hook example still needs complete route coverage and qualification. |
-| **AWS AI-DLC Workflows** — [repository](https://github.com/awslabs/aidlc-workflows), [current README](https://raw.githubusercontent.com/awslabs/aidlc-workflows/main/README.md) | A harness-neutral method and deterministic engine, multiple workflow profiles, human gates, persistent state, and source-bound review evidence. | A close peer spanning methodology and execution, not merely a tool runtime. Learn from workflow qualification and adapters. Map approval ownership and proof semantics before combining methods; do not import its role count or cadence as Velocity policy. |
+| **AWS AI-DLC Workflows** — [repository](https://github.com/awslabs/aidlc-workflows), [current README](https://raw.githubusercontent.com/awslabs/aidlc-workflows/main/README.md) | A harness-neutral method and deterministic engine, multiple workflow profiles, human gates, persistent state, and source-bound review evidence. | A close peer spanning methodology and execution, not merely a tool runtime. Learn from workflow qualification and adapters. Map approval ownership and proof semantics before combining methods; do not import its role count or cadence as Velocity policy. Rechecked 2026-12-08 (2.0): it fingerprints the human-approved plan and test instructions, and in autonomous runs can compare a designated test file with its approved baseline so a worker cannot quietly weaken it; see [Attribution For Protected Checks](#attribution-for-protected-checks). |
 | **GitHub Spec Kit** — [repository and workflow](https://github.com/github/spec-kit) | Constitution, specification, plan, tasks, implementation, and convergence; cross-artifact analysis and reusable presets/extensions. | Useful intent-to-plan structure and consistency checks. Map the constitution's amendment authority to Velocity's protected artifacts. Synchronizing a spec to code cannot authorize weakening the original acceptance criteria. Tool-agnostic operation is shared ground. |
 | **BMad Method** — [overview](https://docs.bmad-method.org/), [review](https://docs.bmad-method.org/build/review-a-change/), [autonomous loops](https://docs.bmad-method.org/build/autonomous-development-loops/) | Scoped unattended workers, explicit terminal state, immutable intent blocks, layered independent review, and a separate orchestration responsibility. | Strong overlap with bounded tranches and role separation. Borrow inspectable handoff state and recovery records. Map deferred findings to named successor obligations under Velocity; a generic deferred list cannot close a touched load-bearing invariant. |
 | **Kiro specifications** — [specs](https://kiro.dev/docs/specs/) | Requirements or bug analysis, design, and task artifacts; feature and bugfix paths; dependency-aware task execution. | A useful implementation of intent refinement and task tracking. Map spec acceptance to the project authority model; task completion or a quick generation mode does not establish scenario acceptance or authorize promotion. |
@@ -209,6 +209,27 @@ when adopting an adjacent method; do not create two independently editable ruleb
 Refresh this comparison when evaluating a new adapter, changing authority policy, or preparing
 a release whose positioning depends on it. Recheck the specific feature and source before
 claiming equivalence, superiority, historical priority, or measured gains.
+
+### Attribution For Protected Checks
+
+The protected-checks additions planned for 1.12.0 take one mechanism with attribution. Recording a
+fingerprint of what was accepted, so that a later change shows and the acceptance does not cover it,
+is adapted from [AWS's AI-DLC workflows](https://github.com/awslabs/aidlc-workflows) 2.0. That
+method fingerprints a human-approved plan and its test instructions, can compare a designated test
+file with its approved baseline during autonomous runs, and states that weakening a quality target is
+never an acceptable fix. Velocity adds scope and authority, not a new principle. Its protection covers
+every check that carries acceptance or proof-mapping evidence, not only one designated test file or a
+coverage floor. It gives a weakening that is legitimate an owner-accepted path. It needs no engine.
+Velocity does not claim to have originated protecting tests from the agent being judged. Checked
+against the repository at commit `a976258` on 2026-12-08.
+
+Two more mechanisms in the same release come from AI-DLC (release v2.11.5, read 2026-12-07). Binding
+a proof or an acceptance to the revision it covers follows its checkpoint protocol, which ties each
+proof to a fingerprint of the current artifacts and to the authorized command. Having the operator
+accept the exact check before it runs, with the tests it will not run stated, follows the same
+protocol. Velocity departs from AI-DLC on corrections: AI-DLC makes an operator's correction a
+permanent guardrail automatically, while Velocity routes it to the owner of the rule it would
+change.
 
 ## Positioning Rule
 

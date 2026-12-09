@@ -6,8 +6,12 @@
 - Original invariant/operator sentence:
 - Lane:
 - Proof class:
-- Branch/PR/SHA:
+- Branch/PR:
+- Covers revision:
 - Deployment state:
+
+A commit after the covered revision reopens this review for the changed scope. See
+[Proof And Acceptance Cover A Revision](../docs/PROOF-MODEL.md#proof-and-acceptance-cover-a-revision).
 
 ## Promotion Authority
 
@@ -16,7 +20,7 @@
 - Exact approval sentence:
 - Approved by:
 - Approval timestamp:
-- Commit/ref:
+- Commit/ref (must be the accepted revision):
 - Promotion mechanism:
 
 If any field is missing, do not mutate the live lane.

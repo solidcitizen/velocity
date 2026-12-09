@@ -39,6 +39,8 @@ Ordinary delivery work in a consuming project must not directly edit these paths
 6. Merge only after explicit maintainer approval, by the maintainer or a delegate acting on that approval.
 7. At acceptance, update the proposal's header (Status, Accepted version, Disposition) and record the approval in the changelog and the proposal's Proof and Disposition; stamp the release. A merged proposal never reads "not merged".
 
+Operator corrections enter this flow too. A delivery role may apply a correction to its own working notes at once. A correction that would change acceptance criteria, proof mapping, or lifecycle rules takes effect only when that artifact's owner accepts it, and one that would change Velocity policy arrives as a proposal like any other. A correction never becomes a rule on its own. The [Protected Checks](../templates/protected-checks.md#correction-record) template carries the record.
+
 ## Project-Specific Leakage Check
 
 Before merging a lifecycle change, ask:

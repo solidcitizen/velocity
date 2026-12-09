@@ -31,6 +31,51 @@ Approved by Mike as Velocity Maintainer on 2026-12-08 (desk CK-84 A) and merged 
 CPO session under Delegated Mechanics. The control-loop analogy stays in the description, not the
 defined terms, at his note.
 
+### Added — Protect the checks from the change they judge
+
+- Proof model: adding a check is ordinary work, and weakening one is a protected change. The new
+  section defines weakening (delete, skip, disable, loosen, suppress, exempt, narrow the gate),
+  treats a written justification as a weakening rather than an exemption, and puts the protection
+  outside the builder's write authority, with the detector guarding itself. Where one session can
+  change code, tests, and gate together, the protection is recorded as `HOPE`. Weakening a check
+  changes the proof that a criterion is met, not the criterion. A fingerprint of what was accepted
+  makes a later change visible, and the acceptance does not cover the changed content.
+- Proof model: an operator's correction to an agent is an invariant. It is designed out first,
+  checked automatically second, and written down only when neither is possible yet, with the
+  reason. The prose is retired once a check replaces it.
+- New opt-in template, [Protected Checks](templates/protected-checks.md): protected-check list with
+  owners, a fingerprint of the accepted target, required owner review, an automatic weakening
+  detector (marked as not yet piloted), enforcement level in the register, a correction record, and
+  the solo-operator case. Names no tool.
+- Lineage: the fingerprint, the revision binding, and the operator-approved check are adapted from
+  AWS's AI-DLC workflows and credited there, with the dated comparison refreshed. Velocity claims scope and authority on this point, not origination.
+- Proof model: a proof or an acceptance names the revision it covers. A later change reopens it
+  for the changed scope, a changed check reopens the proofs it produced for work not yet accepted,
+  and the revision promoted must be the revision accepted. The review pack gains `Covers revision:`
+  and the tranche closeout `Accepted revision:`.
+- Proof model and tranche template: the check that will produce each proof is named, runnable as
+  written, says what it will not cover, and is accepted before the proof is collected. A narrower
+  check is a proof-mapping change. With no runnable check, the tranche says so and stops.
+- Governance: an operator correction never becomes a rule on its own. One that would change
+  acceptance criteria, proof mapping, or policy takes effect when that artifact's owner accepts it.
+  The template's correction record gains the operator's words, scope, owner, and disposition.
+- Agent entry fragment: a short *Checks And Corrections* section.
+
+### Clarified — Weakening a check is a change to the artifact it carries
+
+- Artifact authority boundaries: a check that carries acceptance or proof-mapping evidence is part
+  of that protected artifact, so the Fixer may propose weakening it but should not apply that change
+  alone. The closeout line on changed criteria or proof mapping names a weakened, skipped, or removed
+  check. Role authority carries the matching Fixer line and a Process Reviewer duty for repeated
+  corrections. No new closeout field.
+
+**MINOR**: additive doctrine, a new opt-in template, and clarifications of existing protections.
+Nothing that conformed before stops conforming. See the
+[proposal](proposals/2026-11-16-protect-the-checks.md).
+
+Approved by Mike as Velocity Maintainer on 2026-12-08 (desk CK-87 A) and merged via PR #25 by the
+CPO session under Delegated Mechanics.
+
 ## [1.11.0] — 2026-10-12
 
 ### Added — A discovery charter for strategic goal-setting
