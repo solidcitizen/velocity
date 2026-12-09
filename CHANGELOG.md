@@ -42,6 +42,9 @@ rather than a moving branch. Versions are canon releases, not software:
 - A desk without the new fields, rendered without the switch, is byte-for-byte unchanged. See the
   [proposal](proposals/2026-12-07-desk-rulings-carry-the-operators-words.md).
 
+Approved by Mike as Velocity Maintainer on 2026-12-09 (desk CK-90 A) and merged via PR #29 by the
+CPO session under Delegated Mechanics.
+
 ### Clarified — The stated intent
 
 - "Stated intent" is adopted as a defined term, and the operator sentence keeps its old name beside

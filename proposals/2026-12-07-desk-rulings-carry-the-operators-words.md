@@ -3,7 +3,7 @@
 - Proposal: a closed Check-in Desk ask can record the operator's own words, where they were given,
   and who recorded them. A project can opt in to a check that refuses to close an ask without them
   from a start date onward, and that refuses a closure resting on another agent's report.
-- Status: Proposed; awaiting maintainer review.
+- Status: Accepted 2026-12-09 (desk CK-90 A).
 - Date: 2026-12-07; drafted for a pull request 2026-12-08 (desk CK-86 A).
 - Mode: Process evolution
 - Proposed version: 1.12.0 (minor), with the other held 1.12.0 work.
@@ -23,6 +23,9 @@
     The comparison named `docs/MANAGEMENT-REFERENCE.md`, a path that moved to the examples
     directory in 1.9.0.
 - Project-specific or reusable: reusable. Names no project, tool, or account.
+- Disposition: Velocity repo proposal; merged via PR #29 on 2026-12-09. Release waits on the
+  maintainer's word, with the other 1.12.0 work. Velocity's own desk switches the check on from the
+  1.12.0 release date (the maintainer's ruling on CK-90).
 
 ## Triggering Evidence
 
@@ -110,8 +113,8 @@ Prepared on branch `proposal/desk-operator-words` from `main` at 549cbe6.
 
 ## Decision
 
-- Accepted:
+- Accepted: 2026-12-09, desk CK-90 A
 - Rejected:
 - Deferred:
 - Owner: Mike, Velocity Maintainer
-- Date:
+- Date: 2026-12-09
