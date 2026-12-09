@@ -73,6 +73,9 @@ defined terms, at his note.
 Nothing that conformed before stops conforming. See the
 [proposal](proposals/2026-11-16-protect-the-checks.md).
 
+Approved by Mike as Velocity Maintainer on 2026-12-08 (desk CK-87 A) and merged via PR #25 by the
+CPO session under Delegated Mechanics.
+
 ## [1.11.0] — 2026-10-12
 
 ### Added — A discovery charter for strategic goal-setting

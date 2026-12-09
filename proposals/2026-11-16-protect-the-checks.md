@@ -4,10 +4,12 @@
   weakening a check that carries acceptance or proof-mapping evidence is a change to that protected
   artifact. Add proof-model doctrine for protecting checks and for turning operator corrections
   into bindings, and add an opt-in reference template a project can bind with its own platform.
-- Status: Proposed; revised 2026-12-08 (desk CK-80 D, then CK-85 B); awaiting maintainer review.
+- Status: Accepted 2026-12-08 (desk CK-87 A), after revisions per CK-80 D and CK-85 B.
 - Date: 2026-11-16
 - Mode: Process evolution
 - Proposed version: 1.12.0 (minor)
+- Disposition: Velocity repo proposal; merged via PR #25 on 2026-12-08. Release waits on the
+  maintainer's word, with the other 1.12.0 work.
 - Source: the maintainer asked how Velocity "bans" rewriting requirements or tests. The answer, from
   the canon at v1.11.0, was that it bans them by authority, declaration, and independent proof, but
   ships no mechanism, so by its own enforcement ladder the protection of the checks is `HOPE`. The
@@ -151,13 +153,17 @@ Prepared on branch `proposal/protect-the-checks` from `main` at v1.11.0, revised
 and brought up to date with `main` after the operating-model direction merged. Before release, one
 real correction from a consuming project is to be taken through the correction record end to end,
 with the project named only in its own records.
+
+Approved by Mike as Velocity Maintainer on 2026-12-08 (desk CK-87 A) and merged via PR #25 by the
+CPO session under Delegated Mechanics. The release stamp waits for the maintainer's word, with the
+other 1.12.0 work.
 `git diff --check` clean; internal links and anchors checked, including the new lineage anchor;
 renderer tests pass unchanged (no code change).
 
 ## Decision
 
-- Accepted:
+- Accepted: 2026-12-08, desk CK-87 A
 - Rejected:
 - Deferred:
 - Owner: Mike, Velocity Maintainer
-- Date:
+- Date: 2026-12-08
